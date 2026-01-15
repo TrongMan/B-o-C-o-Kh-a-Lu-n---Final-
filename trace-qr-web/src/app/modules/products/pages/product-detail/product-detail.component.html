@@ -1,0 +1,49 @@
+<div class="page-wrapper" *ngIf="!loading && product; else state">
+  <div class="page-header">
+    <h2>{{ product.name }}</h2>
+
+    <div class="header-actions">
+      <button class="btn" (click)="back()">← Quay lại</button>
+      <button class="primary-btn" (click)="edit()">Chỉnh sửa</button>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <!-- IMAGE -->
+    <div class="image-block">
+      <img *ngIf="product.imageUrl; else noImg" [src]="product.imageUrl" />
+      <ng-template #noImg>
+        <div class="no-image">Không có ảnh</div>
+      </ng-template>
+    </div>
+
+    <!-- INFO -->
+    <div class="info-block">
+      <p><strong>SKU:</strong> {{ product.sku || '—' }}</p>
+      <p><strong>Trạng thái:</strong> {{ statusLabel }}</p>
+      <p><strong>Danh mục:</strong> {{ product.category || '—' }}</p>
+      <p><strong>Nhà sản xuất:</strong> {{ product.producer || '—' }}</p>
+      <p><strong>Mô tả:</strong></p>
+      <p class="muted">{{ product.description || 'Chưa có mô tả' }}</p>
+    </div>
+  </div>
+
+  <!-- LEGAL -->
+  <div class="block">
+    <h3>Thông tin pháp lý</h3>
+    <p><strong>Chứng nhận:</strong> {{ product.certification || '—' }}</p>
+    <p><strong>Đơn vị cấp:</strong> {{ product.certificationIssuer || '—' }}</p>
+    <p><strong>Mã số thuế:</strong> {{ product.taxCode || '—' }}</p>
+  </div>
+
+  <!-- FAKE REAL -->
+  <div class="block" *ngIf="product.fakeRealGuide">
+    <h3>Hướng dẫn phân biệt thật / giả</h3>
+    <div [innerHTML]="product.fakeRealGuide"></div>
+  </div>
+</div>
+
+<ng-template #state>
+  <p *ngIf="loading">Đang tải sản phẩm…</p>
+  <p *ngIf="error" class="error-text">{{ error }}</p>
+</ng-template>

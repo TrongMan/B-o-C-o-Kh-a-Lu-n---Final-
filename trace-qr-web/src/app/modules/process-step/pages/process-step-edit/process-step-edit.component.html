@@ -1,0 +1,72 @@
+<h2 *ngIf="!isEdit">Thêm bước quy trình mới</h2>
+<h2 *ngIf="isEdit">Cập nhật bước #{{ stepId }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <div class="section-title">1. Thông tin chung</div>
+  
+  <div class="form-grid">
+    <label>
+      <span>Tên bước <small>*</small></span>
+      <input type="text" formControlName="stepName" placeholder="Ví dụ: Thu hoạch tại vườn" />
+    </label>
+
+    <label>
+      <span>Thứ tự thực hiện <small>*</small></span>
+      <input type="number" formControlName="stepOrder" />
+    </label>
+  </div>
+
+  <label>
+    <span>Mô tả chi tiết</span>
+    <textarea formControlName="description" placeholder="Mô tả chi tiết công việc đã thực hiện..."></textarea>
+  </label>
+
+  <div class="section-title" style="margin-top: 20px;">2. Nhật ký & Vận chuyển</div>
+
+  <div class="form-grid">
+    <label>
+      <span>Loại công đoạn (Hiển thị Icon)</span>
+      <select formControlName="stageType">
+        <option *ngFor="let type of stageTypes" [value]="type">{{ type }}</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Người phụ trách</span>
+      <input type="text" formControlName="responsiblePerson" placeholder="Tên nhân viên giám sát" />
+    </label>
+  </div>
+
+  <div class="form-grid">
+    <label>
+      <span>Tọa độ GPS (Lat, Long)</span>
+      <input type="text" formControlName="locationCoordinates" placeholder="Vd: 10.762, 106.660" />
+    </label>
+
+    <label>
+      <span>Thông tin Vận chuyển</span>
+      <input type="text" formControlName="transportInfo" placeholder="Biển số xe, tên nhà xe..." />
+    </label>
+  </div>
+
+  <div class="form-grid">
+    <label>
+      <span>Thời gian bắt đầu</span>
+      <input type="datetime-local" formControlName="startedAt" />
+    </label>
+
+    <label>
+      <span>Thời gian kết thúc</span>
+      <input type="datetime-local" formControlName="finishedAt" />
+    </label>
+  </div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="form.invalid">
+      {{ isEdit ? 'Lưu thay đổi' : 'Tạo mới' }}
+    </button>
+    <button type="button" class="btn-cancel" (click)="goBack()">Hủy</button>
+  </div>
+
+</form>

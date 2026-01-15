@@ -1,0 +1,162 @@
+/* ================================
+   Audit Log – Page Layout
+   ================================ */
+
+.page-wrapper {
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* ================================
+   Table
+   ================================ */
+
+.table-custom {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 14px;
+  color: #e5e7eb;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.table-custom thead {
+  background: #1e293b;
+}
+
+.table-custom thead th {
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.table-custom th,
+.table-custom td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #1e293b;
+  vertical-align: top;
+}
+
+.table-custom tbody tr:hover {
+  background: #1a2335;
+  transition: 0.15s ease;
+}
+
+/* ================================
+   Text styles
+   ================================ */
+
+.text-muted {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.text-info {
+  color: #93c5fd;
+}
+
+.text-success {
+  color: #aade80;
+}
+
+.text-danger {
+  color: #ff6b6b;
+}
+
+.text-warning {
+  color: #facc15;
+}
+
+/* ================================
+   Action label (thay cho badge màu)
+   ================================ */
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #111827;
+  color: #e5e7eb;
+}
+
+/* ================================
+   Change detail cell
+   ================================ */
+
+.code-cell {
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e5e7eb;
+}
+
+/* Ngữ cảnh */
+.change-context {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* Danh sách field thay đổi */
+.change-list {
+  margin: 0;
+  padding-left: 16px;
+  list-style: disc;
+}
+
+.change-list li {
+  margin-bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.change-list strong {
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* ================================
+   Empty / Loading
+   ================================ */
+
+.table-empty {
+  text-align: center;
+  padding: 24px 0;
+  color: #8c90a0;
+  font-size: 14px;
+}
+
+.loading-text {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #8c90a0;
+}
+
+/* ================================
+   Responsive
+   ================================ */
+
+@media (max-width: 768px) {
+  .code-cell {
+    max-width: 100%;
+  }
+
+  .table-custom {
+    font-size: 13px;
+  }
+}

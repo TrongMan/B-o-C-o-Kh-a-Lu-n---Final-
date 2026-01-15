@@ -1,0 +1,33 @@
+# Node modules & cache
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Build output
+dist
+coverage
+
+# Env files
+.env
+.env.test
+.env.docker
+.env.local
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode
+.idea
+
+# Git / Docker internal
+.git
+.gitignore
+.dockerignore
+Dockerfile
+
+# Logs & temp
+logs
+*.log
+tmp

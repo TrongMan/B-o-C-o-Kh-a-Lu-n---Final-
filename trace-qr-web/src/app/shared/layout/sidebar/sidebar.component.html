@@ -1,0 +1,57 @@
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-mark">PTM</span>
+    </div>
+
+    <button class="collapse-btn" (click)="collapsed = !collapsed">
+      <i class="ri-arrow-left-s-line" *ngIf="!collapsed"></i>
+      <i class="ri-arrow-right-s-line" *ngIf="collapsed"></i>
+    </button>
+  </div>
+
+  <a
+    routerLink="/dashboard"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    <i class="ri-home-5-line"></i>
+    <span class="link-label" *ngIf="!collapsed">Home</span>
+  </a>
+
+  <a routerLink="/dashboard/products" routerLinkActive="active">
+    <i class="ri-archive-2-line"></i>
+    <span class="link-label" *ngIf="!collapsed">Products</span>
+  </a>
+
+  <a routerLink="/dashboard/batches" routerLinkActive="active">
+    <i class="ri-box-3-line"></i>
+    <span class="link-label" *ngIf="!collapsed">Batches</span>
+  </a>
+
+  <a routerLink="/dashboard/qrcodes" routerLinkActive="active">
+    <i class="ri-qr-code-line"></i>
+    <span class="link-label" *ngIf="!collapsed">QR Codes</span>
+  </a>
+  
+  <a routerLink="/dashboard/users" routerLinkActive="active">
+    <i class="ri-user-settings-line"></i> <span class="link-label" *ngIf="!collapsed">Users</span>
+  </a>
+
+  <a routerLink="/dashboard/audit-logs" routerLinkActive="active">
+    <i class="ri-file-history-line"></i>
+    <span class="link-label" *ngIf="!collapsed">Audit Logs</span>
+  </a>
+
+  <a routerLink="/dashboard/trace-viewer" routerLinkActive="active">
+    <i class="ri-route-line"></i>
+    <span class="link-label" *ngIf="!collapsed">Trace Viewer</span>
+  </a>
+
+  <a routerLink="/dashboard/supply-chain" routerLinkActive="active">
+  <i class="ri-route-line"></i>
+  <span class="link-label" *ngIf="!collapsed">Supply Chain</span>
+</a>
+
+
+</nav>

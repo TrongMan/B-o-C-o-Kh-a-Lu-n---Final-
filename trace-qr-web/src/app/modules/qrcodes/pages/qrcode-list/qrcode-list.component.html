@@ -1,0 +1,153 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <h2 class="page-title">Quản lý mã QR</h2>
+
+    <button class="primary-btn" type="button" (click)="gotoGenerate()">
+      + Mã QR mới
+    </button>
+  </div>
+
+  <div class="list-toolbar">
+    <input
+      class="search-input"
+      type="text"
+      [value]="search"
+      (input)="onSearch($any($event.target).value)"
+      placeholder="Tìm theo mã QR, tên sản phẩm hoặc mã lô..."
+    />
+
+    <span class="toolbar-info" *ngIf="!loading && !error">
+      Tổng {{ totalItems }} mã QR
+    </span>
+  </div>
+
+  <p *ngIf="loading" class="status-text">
+    Đang tải danh sách QR...
+  </p>
+
+  <p *ngIf="error && !loading" class="error-text">
+    {{ error }}
+  </p>
+
+  <table *ngIf="!loading && !error && items.length" class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>QR Code</th>
+        <th>Sản phẩm</th>
+        <th>Mã lô</th>
+        <th>Ngày tạo</th>
+        <th style="width: 120px">Thao tác</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let q of items; trackBy: trackById">
+        <td>{{ q.id }}</td>
+
+        <td>
+          <span
+            style="font-family: monospace; font-weight: 600; color: #4ade80;"
+          >
+            {{ q.code }}
+          </span>
+        </td>
+
+        <!-- ✅ SẢN PHẨM – FIX ĐÚNG -->
+        <td>
+          <span *ngIf="q.batch?.product">
+            {{ q.batch?.product?.name }}
+          </span>
+          <span *ngIf="!q.batch?.product" style="color: #64748b;">
+            -
+          </span>
+        </td>
+
+        <!-- ✅ MÃ LÔ -->
+        <td>
+          <span
+            *ngIf="q.batch"
+            style="
+              background: #1e293b;
+              padding: 2px 6px;
+              border-radius: 4px;
+              font-size: 0.85em;
+            "
+          >
+            {{ q.batch.batchCode }}
+          </span>
+          <span *ngIf="!q.batch" style="color: #64748b;">
+            -
+          </span>
+        </td>
+
+        <td>
+          {{ q.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+        </td>
+
+        <td class="actions-cell">
+          <button
+            type="button"
+            class="btn btn-open"
+            (click)="openTrace(q)"
+          >
+            Truy xuất
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && !error && !items.length" class="muted-text">
+    {{
+      (totalItems === 0 && (search || '').trim())
+        ? 'Không có mã QR nào phù hợp với từ khoá tìm kiếm.'
+        : 'Chưa có mã QR nào.'
+    }}
+  </p>
+
+  <div
+    class="pagination-bar"
+    *ngIf="!loading && !error && totalPages > 1"
+  >
+    <div class="pagination-left">
+      Trang {{ page }} / {{ totalPages }}
+      · Đang hiển thị
+      {{ items.length }} / {{ totalItems }} mã QR
+    </div>
+
+    <div class="pagination-right">
+      <button
+        class="page-btn"
+        type="button"
+        (click)="goToPage(page - 1)"
+        [disabled]="page === 1"
+      >
+        ‹
+      </button>
+
+      <button
+        class="page-btn"
+        type="button"
+        *ngFor="let p of pages"
+        (click)="goToPage(p)"
+        [class.active]="p === page"
+      >
+        {{ p }}
+      </button>
+
+      <button
+        class="page-btn"
+        type="button"
+        (click)="goToPage(page + 1)"
+        [disabled]="page === totalPages"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+
+  <p *ngIf="success" class="success-message">
+    {{ success }}
+  </p>
+</div>

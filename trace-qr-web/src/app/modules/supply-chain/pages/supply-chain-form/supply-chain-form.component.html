@@ -1,0 +1,107 @@
+<div class="page-wrapper">
+  <!-- HEADER -->
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Thêm hành trình lô hàng</h2>
+      <p class="page-subtitle">
+        Ghi nhận các bước trong hành trình sản xuất – vận chuyển của lô hàng
+      </p>
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card supply-card">
+    <form (ngSubmit)="submit()">
+      <!-- HÀNG 1 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Batch ID</label>
+          <input
+            type="number"
+            [(ngModel)]="batchId"
+            name="batchId"
+            placeholder="VD: 25"
+            required
+          />
+        </div>
+
+        <div class="form-group highlight">
+          <label>Tên bước sản xuất</label>
+          <select
+            [(ngModel)]="step.stepName"
+            name="stepName"
+            required
+          >
+            <option value="" disabled selected>
+              -- Chọn bước sản xuất --
+            </option>
+            <option value="Thu hoạch">Thu hoạch</option>
+            <option value="Sơ chế">Sơ chế</option>
+            <option value="Đóng gói">Đóng gói</option>
+            <option value="Vận chuyển">Vận chuyển</option>
+            <option value="Phân phối">Phân phối</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+  <label>Thời điểm diễn ra</label>
+  <input
+    type="datetime-local"
+    [(ngModel)]="step.occurredAt"
+    name="occurredAt"
+    required
+  />
+</div>
+
+
+      <!-- HÀNG 2 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Địa điểm</label>
+          <input
+            type="text"
+            [(ngModel)]="step.location"
+            name="location"
+            placeholder="VD: Nông trại A – Tiền Giang"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Người thực hiện</label>
+          <input
+            type="text"
+            [(ngModel)]="step.actorName"
+            name="actorName"
+            placeholder="VD: Nguyễn Văn A"
+          />
+        </div>
+      </div>
+
+      <!-- MÔ TẢ – TRỌNG TÂM -->
+      <div class="form-group full">
+        <label>Mô tả chi tiết</label>
+        <textarea
+          [(ngModel)]="step.description"
+          name="description"
+          placeholder="Mô tả chi tiết hoạt động ở bước này"
+        ></textarea>
+      </div>
+
+      <!-- ACTION -->
+      <div class="actions">
+        <button
+          type="submit"
+          class="primary-btn"
+          [disabled]="loading"
+        >
+          {{ loading ? 'Đang lưu...' : 'Thêm vào timeline' }}
+        </button>
+      </div>
+
+      <p *ngIf="message" class="status-text">
+        {{ message }}
+      </p>
+    </form>
+  </div>
+</div>

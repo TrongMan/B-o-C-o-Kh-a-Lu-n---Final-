@@ -1,0 +1,1580 @@
+/* ========================================================================
+   TRACE PAGE SCSS – PART 1 / 4
+   RESET + ROOT + BASE + LAYOUT + HERO
+   ======================================================================== */
+
+/* =========================
+   RESET / BASE
+   ========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #020617;
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================
+   HOST / ROOT
+   ========================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  
+}
+
+/* =========================
+   PAGE WRAPPER
+   ========================= */
+
+.trace-page-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+/* =========================
+   HERO SECTION
+   ========================= */
+
+.hero-section {
+  position: relative;
+  margin-bottom: 48px;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* =========================
+   HERO LEFT CONTENT
+   ========================= */
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #a7f3d0;
+  width: fit-content;
+}
+
+/* Pulse dot */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* Hero title */
+.hero-title {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f9fafb;
+}
+
+/* Highlight text */
+.highlight-text {
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle */
+.hero-subtitle {
+  font-size: 15px;
+  color: #9ca3af;
+  max-width: 560px;
+}
+
+/* =========================
+   HERO STATS
+   ========================= */
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.stat-box strong {
+  font-size: 20px;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.stat-box span {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 32px;
+  background: #1f2937;
+}
+
+/* =========================
+   HERO RIGHT – VISUAL
+   ========================= */
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-card-visual {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: radial-gradient(circle at top left, #0f172a, #020617);
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+/* Decorative glow */
+.hero-card-visual::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    circle at top left,
+    rgba(34, 197, 94, 0.25),
+    transparent 60%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+/* =========================
+   VISUAL BADGE
+   ========================= */
+
+.visual-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #a7f3d0;
+  border: 1px solid rgba(16, 185, 129, 0.6);
+}
+
+.visual-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
+/* =========================
+   VISUAL GRAPH
+   ========================= */
+
+.visual-graph {
+  position: relative;
+  margin: 16px 0 14px;
+  height: 36px;
+}
+
+.graph-line-bg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.graph-line-active {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+}
+
+.graph-point {
+  position: absolute;
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+}
+
+.point-1 {
+  left: 5%;
+}
+
+.point-2 {
+  left: 45%;
+}
+
+.point-3 {
+  right: 5%;
+}
+
+/* =========================
+   VISUAL TAGS
+   ========================= */
+
+.visual-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.v-tag {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #1f2937;
+  color: #e5e7eb;
+}
+
+/* Caption */
+.visual-caption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+/* =========================
+   HERO RESPONSIVE
+   ========================= */
+
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 26px;
+  }
+
+  .trace-page-wrapper {
+    padding: 16px 14px 48px;
+  }
+}
+
+/* ========================================================================
+   END OF PART 1
+   ======================================================================== */
+
+
+   /* ========================================================================
+   TRACE PAGE SCSS – PART 2 / 4
+   SEARCH / INPUT + SCANNER / CAMERA + APP STATE
+   ======================================================================== */
+
+/* =========================================================
+   SEARCH SECTION
+   ========================================================= */
+
+.search-section {
+  position: relative;
+  margin-bottom: 36px;
+}
+
+.search-card-wrapper {
+  background: #020617;
+  border-radius: 16px;
+  padding: 22px 24px 24px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7);
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Label */
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a7f3d0;
+}
+
+/* Input group */
+.input-group {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+/* QR icon box */
+.input-icon-wrapper {
+  width: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #020617;
+  border: 1px solid #1f2937;
+  color: #9ca3af;
+  font-size: 18px;
+}
+
+/* Input */
+.form-input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #020617;
+  border: 1px solid #1f2937;
+  color: #e5e7eb;
+  font-size: 14px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: #6b7280;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+}
+
+.form-input.is-invalid {
+  border-color: #f87171;
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.35);
+}
+
+/* Submit button */
+.btn-submit {
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid #22c55e;
+  background: #22c55e;
+  color: #020617;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    filter 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.btn-submit:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.45);
+}
+
+.btn-submit:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+}
+
+.btn-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Spinner inside button */
+.spinner-border {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 23, 42, 0.4);
+  border-top-color: #020617;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Footer under input */
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.helper-text {
+  color: #9ca3af;
+}
+
+.error-message {
+  color: #fca5a5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =========================================================
+   SCANNER SECTION
+   ========================================================= */
+
+.scanner-section {
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Scanner header */
+.scanner-header {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-toggle-scan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #3b82f6;
+  background: rgba(37, 99, 235, 0.18);
+  color: #bfdbfe;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.15s ease;
+}
+
+.btn-toggle-scan:hover {
+  background: rgba(37, 99, 235, 0.3);
+  border-color: #60a5fa;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.55);
+}
+
+.btn-toggle-scan:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.btn-toggle-scan.active {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+/* Scanner viewport */
+.scanner-viewport-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.scanner-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: #020617;
+  border: 1px solid #1f2937;
+  overflow: hidden;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.7);
+}
+
+/* Camera video target */
+.video-target {
+  width: 100%;
+  height: 100%;
+}
+
+/* Overlay */
+.scanner-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scan frame */
+.scan-frame {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* Scan corners */
+.scan-frame .corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+
+.scan-frame .corner.tl {
+  top: -2px;
+  left: -2px;
+  border-top: 4px solid #22c55e;
+  border-left: 4px solid #22c55e;
+  border-top-left-radius: 4px;
+}
+
+.scan-frame .corner.tr {
+  top: -2px;
+  right: -2px;
+  border-top: 4px solid #22c55e;
+  border-right: 4px solid #22c55e;
+  border-top-right-radius: 4px;
+}
+
+.scan-frame .corner.bl {
+  bottom: -2px;
+  left: -2px;
+  border-bottom: 4px solid #22c55e;
+  border-left: 4px solid #22c55e;
+  border-bottom-left-radius: 4px;
+}
+
+.scan-frame .corner.br {
+  bottom: -2px;
+  right: -2px;
+  border-bottom: 4px solid #22c55e;
+  border-right: 4px solid #22c55e;
+  border-bottom-right-radius: 4px;
+}
+
+/* Scan laser */
+.scan-laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #22c55e, transparent);
+  animation: scan-laser 2.2s linear infinite;
+}
+
+@keyframes scan-laser {
+  0% {
+    top: 0;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.2;
+  }
+}
+
+/* Scan text */
+.scan-text {
+  margin-top: 18px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+}
+
+/* Scanner status */
+.scanner-status {
+  font-size: 12px;
+}
+
+.scanner-status .loading {
+  color: #9ca3af;
+}
+
+.scanner-status .error {
+  color: #f97373;
+}
+
+/* =========================================================
+   APP STATE SECTION
+   ========================================================= */
+
+.app-state-section {
+  margin-bottom: 36px;
+}
+
+/* State box */
+.state-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  max-width: 100%;
+}
+
+/* Loading state */
+.state-box.loading {
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+  color: #bfdbfe;
+}
+
+/* Error state */
+.state-box.error {
+  background: rgba(127, 29, 29, 0.4);
+  border: 1px solid rgba(248, 113, 113, 0.75);
+  color: #fecaca;
+}
+
+/* Loader circle */
+.loader-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(209, 213, 219, 0.4);
+  border-top-color: #60a5fa;
+  animation: spin 0.8s linear infinite;
+}
+
+/* =========================================================
+   SEARCH & SCANNER RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .input-group {
+    flex-direction: column;
+  }
+
+  .btn-submit {
+    width: 100%;
+  }
+
+  .scanner-viewport-container {
+    justify-content: center;
+  }
+}
+
+/* ========================================================================
+   END OF PART 2
+   ======================================================================== */
+
+   /* ========================================================================
+   TRACE PAGE SCSS – PART 3 / 4
+   RESULT LAYOUT + PRODUCT + QR + BATCH
+   ======================================================================== */
+
+/* =========================================================
+   RESULT CONTAINER & LAYOUT
+   ========================================================= */
+
+.result-container {
+  margin-top: 24px;
+}
+
+.result-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* =========================================================
+   LEFT COLUMN – PRODUCT INFO
+   ========================================================= */
+
+.col-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Main product card */
+.product-card-main {
+  background: #020617;
+  border-radius: 18px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.product-card-main .card-body {
+  padding: 20px 22px 24px;
+}
+
+/* =========================================================
+   PRODUCT IMAGE / GALLERY
+   ========================================================= */
+
+.product-gallery {
+  margin-bottom: 18px;
+}
+
+.main-image-wrapper {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #111827;
+  background: #020617;
+}
+
+.product-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.main-image-wrapper:hover .product-img {
+  transform: scale(1.05);
+}
+
+/* Image badge */
+.img-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.85);
+  color: #020617;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+}
+
+/* =========================================================
+   PRODUCT HEADER
+   ========================================================= */
+
+.product-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+/* Meta row */
+.product-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* SKU badge */
+.sku-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+}
+
+/* Status badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #1f2937;
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.status-badge i {
+  font-size: 8px;
+}
+
+.status-badge.active {
+  border-color: rgba(34, 197, 94, 0.7);
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+}
+
+.status-badge.inactive {
+  border-color: rgba(248, 113, 113, 0.7);
+  background: rgba(127, 29, 29, 0.4);
+  color: #fecaca;
+}
+
+/* Producer / tax info */
+.producer-info,
+.tax-info {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.producer-info .value,
+.tax-info .value {
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+/* Separator */
+.separator-line {
+  margin: 16px 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 197, 94, 0.5),
+    transparent
+  );
+}
+
+/* =========================================================
+   PRODUCT SPECIFICATIONS
+   ========================================================= */
+
+.product-specs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Section heading */
+.specs-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bbf7d0;
+}
+
+.green-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+/* Spec group */
+.spec-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Spec label */
+.spec-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Spec content */
+.spec-content {
+  font-size: 13px;
+  color: #e5e7eb;
+  line-height: 1.6;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.55);
+  border-left: 3px solid #334155;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.spec-content:hover {
+  background: rgba(30, 41, 59, 0.8);
+  border-left-color: #64748b;
+}
+
+/* Text block */
+.text-block {
+  white-space: pre-line;
+}
+
+/* Highlight group */
+.highlight-group .spec-content {
+  background: rgba(34, 197, 94, 0.1);
+  border-left-color: #22c55e;
+  color: #bbf7d0;
+}
+
+/* Certification */
+.cert-box {
+  padding: 12px;
+}
+
+.cert-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cert-icon {
+  font-size: 18px;
+  color: #22c55e;
+}
+
+.cert-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cert-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cert-issuer {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Authentication group */
+.auth-group .spec-content {
+  background: rgba(37, 99, 235, 0.12);
+  border-left-color: #3b82f6;
+}
+
+/* Disclaimer */
+.disclaimer {
+  font-size: 11px;
+  color: #64748b;
+  font-style: italic;
+  text-align: right;
+  border-top: 1px dashed #1f2937;
+  padding-top: 6px;
+}
+
+/* =========================================================
+   RIGHT COLUMN – META INFO
+   ========================================================= */
+
+.col-meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================================
+   QR CARD
+   ========================================================= */
+
+.qr-card-white {
+  background: black;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Verified badge */
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #065f12;
+  background: rgba(64, 241, 6, 0.2);
+}
+
+/* QR wrapper */
+.qr-code-wrapper {
+  position: relative;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.qr-code-wrapper img {
+  width: 200px;
+  height: 200px;
+}
+
+/* Logo center */
+.qr-logo-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.qr-logo-center img {
+  width: 32px;
+  height: 42px;
+}
+
+/* QR footer */
+.qr-footer {
+  text-align: center;
+}
+
+.qr-footer p {
+  font-size: 13px;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.code-pill {
+  display: inline-block;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #020617;
+  color: #e5e7eb;
+  font-weight: 600;
+}
+
+/* =========================================================
+   BATCH SECTION
+   ========================================================= */
+
+.batch-section {
+  background: #020617;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+  padding: 14px 16px 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #e8eaed;
+}
+
+/* Batch list */
+.batch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Batch card */
+.batch-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #1f2937;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.batch-card:hover {
+  background: rgba(15, 23, 42, 0.95);
+  transform: translateY(-1px);
+  border-color: #334155;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+.batch-card.active {
+  border: 2px solid #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+/* Batch header */
+.batch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Batch id */
+.batch-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.batch-id .label {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.batch-id strong {
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+/* Indicator */
+.batch-indicator {
+  font-size: 11px;
+  color: #22c55e;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Batch dates */
+.batch-dates {
+  margin-top: 8px;
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.batch-dates strong {
+  color: #e5e7eb;
+}
+
+/* =========================================================
+   RESULT RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .result-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================================================
+   END OF PART 3
+   ======================================================================== */
+
+   /* ========================================================================
+   TRACE PAGE SCSS – PART 4 / 4
+   TIMELINE + HISTORY + RESPONSIVE + ANIMATION
+   ======================================================================== */
+
+/* =========================================================
+   TIMELINE SECTION
+   ========================================================= */
+
+.timeline-section {
+  background: #020617;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+  padding: 16px 18px 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.timeline-container {
+  position: relative;
+  padding-left: 32px;
+  margin-top: 10px;
+}
+
+/* Vertical track */
+.timeline-track {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(34, 197, 94, 0.6),
+    rgba(34, 197, 94, 0.15),
+    transparent
+  );
+}
+
+/* Timeline item */
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 26px;
+}
+
+.timeline-item.is-last {
+  padding-bottom: 0;
+}
+
+/* Dot wrapper */
+.timeline-dot-wrapper {
+  position: absolute;
+  left: -4px;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dot */
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow:
+    0 0 0 4px rgba(34, 197, 94, 0.25),
+    0 0 12px rgba(34, 197, 94, 0.7);
+  z-index: 2;
+}
+
+/* Pulse ring */
+.timeline-pulse {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.25);
+  animation: timeline-pulse 2.2s infinite;
+  z-index: 1;
+}
+
+@keyframes timeline-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Timeline content */
+.timeline-content {
+  margin-left: 32px;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease,
+    box-shadow 0.15s ease;
+}
+
+.timeline-item:hover .timeline-content {
+  background: rgba(2, 6, 23, 0.9);
+  border-color: rgba(34, 197, 94, 0.45);
+  transform: translateX(2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Timestamp */
+.time-stamp {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* Step title */
+.step-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* Step description */
+.step-desc {
+  font-size: 13px;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Step meta */
+.step-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.step-meta span {
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+/* =========================================================
+   HISTORY / SCAN LIST
+   ========================================================= */
+
+.history-section {
+  background: #020617;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+  padding: 14px 16px 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* History list */
+.history-list {
+  margin-top: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1f2937;
+}
+
+/* Row */
+.history-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  padding: 8px 12px;
+  font-size: 13px;
+  column-gap: 10px;
+  transition: background 0.12s ease;
+}
+
+/* Header row */
+.history-row.header {
+  background: #0b1120;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* Body rows */
+.history-row:not(.header):nth-child(2n) {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.history-row:not(.header):nth-child(2n + 1) {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.history-row:not(.header):hover {
+  background: rgba(30, 64, 175, 0.35);
+}
+
+/* =========================================================
+   RESPONSIVE – DETAIL LEVEL
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .timeline-container {
+    padding-left: 28px;
+  }
+
+  .timeline-content {
+    margin-left: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline-container {
+    padding-left: 22px;
+  }
+
+  .timeline-dot-wrapper {
+    width: 28px;
+    height: 28px;
+  }
+
+  .timeline-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .timeline-content {
+    margin-left: 22px;
+    padding: 10px 12px;
+  }
+
+  .history-row {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .timeline-content {
+    font-size: 12px;
+  }
+
+  .step-title {
+    font-size: 13px;
+  }
+
+  .step-desc {
+    font-size: 12px;
+  }
+
+  .history-section {
+    padding: 12px 12px 14px;
+  }
+}
+
+/* =========================================================
+   GLOBAL ANIMATION / FINISHING
+   ========================================================= */
+
+/* Fade-up animation for sections */
+@keyframes trace-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-section,
+.search-section,
+.scanner-section,
+.app-state-section,
+.result-container {
+  animation: trace-fade-up 0.6s ease-out forwards;
+}
+
+.hero-section {
+  animation-delay: 0s;
+}
+
+.search-section {
+  animation-delay: 0.08s;
+}
+
+.scanner-section {
+  animation-delay: 0.14s;
+}
+
+.app-state-section {
+  animation-delay: 0.2s;
+}
+
+.result-container {
+  animation-delay: 0.26s;
+}
+
+/* ========================================================================
+   END OF PART 4
+   ======================================================================== */

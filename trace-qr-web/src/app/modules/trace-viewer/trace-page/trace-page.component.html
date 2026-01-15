@@ -1,0 +1,534 @@
+<app-header *ngIf="isPublic"></app-header>
+
+<!-- ========================================================= -->
+<!-- TRACE PAGE WRAPPER -->
+<!-- ========================================================= -->
+<div class="trace-page-wrapper">
+
+  <!-- ========================================================= -->
+  <!-- HERO SECTION -->
+  <!-- ========================================================= -->
+  <section class="hero-section">
+    <div class="hero-container">
+
+      <!-- HERO TEXT -->
+      <div class="hero-text-content">
+        <h1 class="hero-title">
+          Truy xuất nguồn gốc
+          <span class="highlight-text">nông sản sạch</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Hệ thống minh bạch thông tin từ nông trại đến bàn ăn.
+          Nhập mã QR để kiểm tra nguồn gốc, lô sản xuất và giấy chứng nhận chất lượng.
+        </p>
+      </div>
+
+      <!-- HERO VISUAL -->
+      <div class="hero-visual">
+        <div class="hero-card-visual">
+
+          <div class="visual-badge">
+            <span class="visual-badge-dot"></span>
+            Live Tracking
+          </div>
+
+          <div class="visual-graph">
+            <div class="graph-track">
+              <div class="graph-fill"></div>
+            </div>
+
+            <div class="graph-points">
+              <span class="point active"></span>
+              <span class="point active"></span>
+              <span class="point"></span>
+            </div>
+          </div>
+
+          <div class="visual-tags">
+            <span class="v-tag">Nông trại</span>
+            <span class="v-tag">Đóng gói</span>
+            <span class="v-tag">Phân phối</span>
+          </div>
+
+          <p class="visual-caption">
+            Dữ liệu được xác thực và lưu trữ vĩnh viễn trên Blockchain.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SEARCH SECTION -->
+  <!-- ========================================================= -->
+  <section class="search-section">
+    <div class="search-card-wrapper">
+
+      <form
+        class="search-form"
+        [formGroup]="f"
+        (ngSubmit)="submit()"
+      >
+
+        <!-- HEADER -->
+        <div class="form-header">
+          <label class="form-label">
+            TRA CỨU MÃ SẢN PHẨM
+          </label>
+        </div>
+
+        <!-- INPUT ROW -->
+        <div class="input-group">
+
+          <div class="input-icon">
+            <i class="fas fa-search"></i>
+          </div>
+
+          <input
+            type="text"
+            formControlName="code"
+            class="form-input"
+            placeholder="Nhập mã in trên bao bì (VD: QR-CC7F8D...)"
+            [class.is-invalid]="f.get('code')?.touched && f.get('code')?.invalid"
+          />
+
+          <button
+            type="submit"
+            class="btn-submit"
+            [disabled]="loading || f.invalid"
+          >
+            <div *ngIf="loading" class="spinner-border"></div>
+            <span *ngIf="!loading">Kiểm tra</span>
+          </button>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="form-footer">
+
+          <div
+            class="error-msg"
+            *ngIf="f.get('code')?.touched && f.get('code')?.invalid"
+          >
+            <i class="fas fa-exclamation-circle"></i>
+            Mã không hợp lệ hoặc bị bỏ trống.
+          </div>
+
+          <div
+            class="helper-msg"
+            *ngIf="!f.get('code')?.invalid"
+          >
+            * Hỗ trợ tra cứu mã QR và mã lô sản xuất.
+          </div>
+
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCANNER SECTION -->
+  <!-- ========================================================= -->
+  <section class="scanner-section">
+
+    <div class="scanner-header">
+      <button
+        class="btn-toggle-scan"
+        (click)="toggleScan()"
+        [class.active]="isScanning"
+      >
+        <i class="fas fa-qrcode"></i>
+        <span>
+          {{ isScanning ? 'Đóng Camera' : 'Quét Mã QR' }}
+        </span>
+      </button>
+    </div>
+
+    <!-- CAMERA VIEW -->
+    <div
+      class="scanner-viewport-container"
+      *ngIf="isScanning"
+    >
+      <div class="scanner-viewport">
+
+        <div
+          id="qr-preview"
+          class="video-target"
+        ></div>
+
+        <div class="scanner-overlay">
+          <div class="scan-frame">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div class="scan-laser"></div>
+          </div>
+
+          <div class="scan-text">
+            Giữ camera ổn định để quét
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCANNER STATUS -->
+    <div
+      class="scanner-status"
+      *ngIf="scanLoading || scanError"
+    >
+      <span *ngIf="scanLoading" class="loading">
+        Đang khởi động camera...
+      </span>
+
+      <span *ngIf="scanError" class="error">
+        {{ scanError }}
+      </span>
+    </div>
+
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- APP STATE -->
+  <!-- ========================================================= -->
+  <section class="app-state-section">
+
+    <div
+      *ngIf="loading"
+      class="state-box loading"
+    >
+      <div class="loader-circle"></div>
+      <span>Đang tải dữ liệu...</span>
+    </div>
+
+    <div
+      *ngIf="!loading && error"
+      class="state-box error"
+    >
+      <i class="fas fa-times-circle"></i>
+      <span>{{ error }}</span>
+    </div>
+
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- RESULT SECTION -->
+  <!-- ========================================================= -->
+  <section
+    id="trace-result-block"
+    class="result-container"
+    *ngIf="result && !loading && !error"
+  >
+
+    <div class="result-layout">
+
+      <!-- ========================================= -->
+      <!-- LEFT: PRODUCT INFO -->
+      <!-- ========================================= -->
+      <div class="col-product-info">
+
+        <article
+          class="product-card-main"
+          *ngIf="result.product"
+        >
+          <div class="card-body">
+
+            <!-- IMAGE -->
+            <div class="product-gallery">
+              <div class="main-image-wrapper">
+
+                <img
+                  [src]="productImageUrl"
+                  alt="Product Image"
+                  class="product-img"
+                  onerror="this.src='assets/placeholder.png'"
+                />
+
+                <div class="img-badge">
+                  Sản phẩm chính hãng
+                </div>
+
+              </div>
+            </div>
+
+            <!-- HEADER -->
+            <div class="product-header">
+
+              <h2 class="product-title">
+                {{ result.product?.name || 'Sản phẩm nông sản' }}
+              </h2>
+
+              <div class="status-row">
+                <span class="sku-badge">
+                  {{ result.product?.sku || 'N/A' }}
+                </span>
+
+                <!-- STATUS: dùng $any để tránh TS2339 -->
+                <span
+                  class="status-badge"
+                  [class.active]="!$any(result.product)?.status || $any(result.product)?.status === 'active'"
+                  [class.inactive]="$any(result.product)?.status === 'inactive'"
+                >
+                  <i class="fas fa-circle"></i>
+                  {{
+                    $any(result.product)?.status === 'inactive'
+                      ? 'Ngừng kinh doanh'
+                      : 'Đang kinh doanh'
+                  }}
+                </span>
+              </div>
+
+              <div
+                class="producer-info"
+                *ngIf="result.product?.producer"
+              >
+                <span class="label">Nhà sản xuất:</span>
+                <strong class="value">
+                  {{ result.product?.producer }}
+                </strong>
+              </div>
+
+              <div
+                class="tax-info"
+                *ngIf="result.product?.taxCode"
+              >
+                <span class="label">MST:</span>
+                <span class="value">
+                  {{ result.product?.taxCode }}
+                </span>
+              </div>
+
+            </div>
+
+            <div class="separator-line"></div>
+
+            <!-- DETAILS -->
+            <div class="product-specs-container">
+
+              <h3 class="specs-heading">
+                <span class="green-indicator"></span>
+                THÔNG TIN CHI TIẾT
+              </h3>
+
+              <div class="spec-group">
+                <label class="spec-label">MÔ TẢ SẢN PHẨM</label>
+                <div class="spec-content text-block">
+                  {{ result.product?.description || 'Chưa có mô tả.' }}
+                </div>
+              </div>
+
+              <div class="spec-group">
+                <label class="spec-label">THÀNH PHẦN</label>
+                <div class="spec-content">
+                  {{ $any(result.product)?.ingredients || 'Đang cập nhật...' }}
+                </div>
+              </div>
+
+              <div
+                class="spec-group auth-group"
+                *ngIf="$any(result.product)?.authenticationGuide"
+              >
+                <label class="spec-label label-auth">
+                  <i class="fas fa-shield-alt"></i>
+                  HƯỚNG DẪN PHÂN BIỆT THẬT / GIẢ
+                </label>
+
+                <div class="spec-content auth-content">
+                  {{ $any(result.product)?.authenticationGuide }}
+                </div>
+              </div>
+
+              <div class="spec-group highlight-group">
+                <label class="spec-label">
+                  CHỨNG NHẬN CHẤT LƯỢNG
+                </label>
+
+                <div class="spec-content cert-box">
+                  <div class="cert-row">
+                    <i class="fas fa-certificate cert-icon"></i>
+
+                    <div class="cert-info">
+                      <div class="cert-name">
+                        {{ result.product?.certification || 'Đang cập nhật' }}
+                      </div>
+
+                      <div
+                        class="cert-issuer"
+                        *ngIf="result.product?.certificationIssuer"
+                      >
+                        - Cấp bởi:
+                        {{ result.product?.certificationIssuer }}
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="spec-group">
+                <label class="spec-label">
+                  HƯỚNG DẪN SỬ DỤNG / BẢO QUẢN
+                </label>
+
+                <div class="spec-content text-block">
+                  {{ result.product?.usage || 'Bảo quản nơi khô ráo, thoáng mát.' }}
+                </div>
+              </div>
+
+              <div class="disclaimer">
+                * Thông tin được cung cấp và chịu trách nhiệm bởi đơn vị sản xuất.
+              </div>
+
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ========================================= -->
+      <!-- RIGHT: META INFO -->
+      <!-- ========================================= -->
+      <div class="col-meta-info">
+
+        <!-- QR CARD -->
+        <div
+          class="qr-card-white"
+          *ngIf="qrDataUrl"
+        >
+          <div class="verified-badge">
+            <i class="fas fa-check-circle"></i>
+            SẢN PHẨM ĐÃ XÁC THỰC
+          </div>
+
+          <div class="qr-code-wrapper">
+            <img [src]="qrDataUrl" alt="QR Code" />
+            <div class="qr-logo-center">
+              <img
+                src="assets/logo.jpg"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+
+          <div class="qr-footer">
+            <p>Quét mã để kiểm tra hành trình</p>
+            <div class="code-display">
+              Mã:
+              <strong>{{ result.qrCode || result.code }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- BATCH -->
+        <section
+          class="meta-section batch-section"
+          *ngIf="result.batches?.length"
+        >
+          <h3 class="section-title">Lô sản xuất</h3>
+
+          <div class="batch-list">
+            <div
+              class="batch-card"
+              *ngFor="let b of result.batches"
+              [class.active]="b.batchCode === activeBatchCode"
+              (click)="selectBatch(b.batchCode)"
+            >
+              <div class="batch-header">
+                <div class="batch-id">
+                  <span class="label">MÃ LÔ</span>
+                  <strong>{{ b.batchCode }}</strong>
+                </div>
+
+                <div
+                  class="batch-status"
+                  *ngIf="b.batchCode === activeBatchCode"
+                >
+                  <i class="fas fa-eye"></i>
+                  Đang xem
+                </div>
+              </div>
+
+              <div class="batch-dates">
+                <span>SX: {{ b.productionDate | date:'dd/MM/yyyy' }}</span>
+                <span>HSD: {{ b.expiryDate | date:'dd/MM/yyyy' }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section
+          class="meta-section timeline-section"
+          *ngIf="currentBatch?.steps?.length"
+        >
+          <h3 class="section-title">Hành trình sản xuất</h3>
+
+          <div class="timeline-container">
+            <div class="timeline-track"></div>
+
+            <div
+              class="timeline-item"
+              *ngFor="let s of currentBatch?.steps ?? []; let isLast = last"
+              [class.is-last]="isLast"
+            >
+              <div class="timeline-dot-wrapper">
+                <div class="timeline-dot"></div>
+                <div class="timeline-pulse"></div>
+              </div>
+
+              <div class="timeline-content">
+                <div class="time-stamp" *ngIf="s.startedAt">
+                  {{ formatOccurredAt(s.startedAt) }}
+                </div>
+
+                <div class="step-title">
+                  {{ s.stepName }}
+                </div>
+
+                <div class="step-desc">
+                  {{ s.description }}
+                </div>
+
+                <div
+                  class="step-meta"
+                  *ngIf="s.responsiblePerson"
+                >
+                  Phụ trách:
+                  <span>{{ s.responsiblePerson }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCAN HISTORY -->
+        <section
+          class="meta-section history-section"
+          *ngIf="result.scans?.length"
+        >
+          <h3 class="section-title">Lịch sử quét</h3>
+
+          <div class="history-list">
+            <div class="history-row header">
+              <span>Thời gian</span>
+              <span>Vị trí</span>
+            </div>
+
+            <div
+              class="history-row"
+              *ngFor="let s of result.scans"
+            >
+              <span>{{ s.createdAt | date:'dd/MM HH:mm' }}</span>
+              <span>{{ s.location || 'N/A' }}</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+</div>

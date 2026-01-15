@@ -1,0 +1,114 @@
+<h2 *ngIf="!isEdit">Tạo sản phẩm mới</h2>
+<h2 *ngIf="isEdit">Điều chỉnh sản phẩm #{{ id }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <div class="section-title" style="margin-top: 0;">Thông tin chung</div>
+
+  <div class="form-grid">
+    <label>
+      <span>Mã SKU <small>*</small></span>
+      <input type="text" formControlName="code" placeholder="VD: TOL-200" />
+    </label>
+
+    <label>
+      <span>Tên sản phẩm <small>*</small></span>
+      <input type="text" formControlName="name" placeholder="VD: Táo đỏ hữu cơ" />
+    </label>
+  </div>
+
+  <label>
+    <span>Mô tả tổng quan</span>
+    <textarea formControlName="description" rows="3" placeholder="- Xuất xứ: ... &#10;- Đặc điểm: ..."></textarea>
+  </label>
+
+  <div class="form-grid">
+    <label>
+      <span>Nông trại / Nhà sản xuất</span>
+      <input type="text" formControlName="producer" placeholder="VD: Nông trại Đà Lạt Farm" />
+    </label>
+    
+    <label>
+      <span>Loại sản phẩm</span>
+      <input type="text" formControlName="category" placeholder="VD: Trái cây" />
+    </label>
+  </div>
+
+  <label>
+      <span>Trạng thái kinh doanh</span>
+      <select formControlName="productStatus">
+          <option value="Đang kinh doanh">Đang kinh doanh</option>
+          <option value="Tạm ngưng">Tạm ngưng</option>
+          <option value="Hết hàng">Hết hàng</option>
+          <option value="Ngừng kinh doanh">Ngừng kinh doanh</option>
+      </select>
+  </label>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+  <div class="section-title" style="color: #0d6efd; font-weight: bold; margin-bottom: 10px;">
+    Pháp lý & Minh bạch
+  </div>
+
+  <div class="form-grid">
+    <label>
+        <span>Mã số thuế / GPKD</span>
+        <input type="text" formControlName="taxCode" placeholder="VD: 0312345678" />
+    </label>
+    <label>
+        </label>
+  </div>
+
+  <div class="form-grid">
+    <label>
+        <span>Chứng nhận chất lượng</span>
+        <input type="text" formControlName="certification" placeholder="VD: VietGAP" />
+    </label>
+    <label>
+        <span>Đơn vị cấp (Issuer)</span>
+        <input type="text" formControlName="certificationIssuer" placeholder="VD: Cục An Toàn Thực Phẩm" />
+    </label>
+  </div>
+
+  <label>
+    <span>Hướng dẫn phân biệt Thật / Giả</span>
+    <textarea formControlName="fakeRealGuide" rows="3" placeholder="Nhập hướng dẫn kiểm tra tem, bao bì..."></textarea>
+  </label>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+  <div class="section-title" style="font-weight: bold; margin-bottom: 10px;">Thông tin bổ sung</div>
+
+  <div class="form-grid">
+    <label>
+        <span>Thành phần</span>
+        <input type="text" formControlName="ingredients" placeholder="VD: 100% Tự nhiên..." />
+    </label>
+    <label>
+      </label>
+  </div>
+
+  <label>
+    <span>Hướng dẫn sử dụng & Bảo quản</span>
+    <textarea formControlName="usage" placeholder="VD: Rửa sạch trước khi ăn..."></textarea>
+  </label>
+  
+  <label class="image-field">
+    <span>Ảnh sản phẩm</span>
+    <input
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+    />
+  </label>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="loading" class="btn-save">
+      {{ isEdit ? 'Lưu thay đổi' : 'Tạo sản phẩm' }}
+    </button>
+
+    <button type="button" class="btn-cancel" (click)="cancel()">
+      Hủy
+    </button>
+  </div>
+</form>

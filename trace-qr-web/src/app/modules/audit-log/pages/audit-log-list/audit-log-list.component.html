@@ -1,0 +1,143 @@
+<div class="container-fluid p-4">
+  <h2 class="mb-4 text-white">Nhật ký hoạt động hệ thống</h2>
+
+  <div class="card-dark">
+    <div class="table-responsive">
+      <table class="table-custom">
+        <thead>
+          <tr>
+            <th>Thời gian</th>
+            <th>Người thực hiện</th>
+            <th>Hành động</th>
+            <th>Đối tượng</th>
+            <th>Chi tiết thay đổi</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let log of logs">
+            <!-- Thời gian -->
+            <td>
+              {{ log.createdAt | date: 'dd/MM/yyyy HH:mm:ss' }}
+            </td>
+
+            <!-- Người thực hiện -->
+            <td>
+              <span *ngIf="log.updatedBy; else systemUser">
+                Admin (ID: {{ log.updatedBy }})
+              </span>
+              <ng-template #systemUser>
+                <span class="text-muted">System</span>
+              </ng-template>
+            </td>
+
+            <!-- Hành động -->
+            <td>
+              <span
+                class="badge"
+                [ngClass]="getActionClass(log.action)"
+              >
+                {{ getActionText(log.action) }}
+              </span>
+            </td>
+
+            <!-- Đối tượng -->
+            <td>
+              <span class="text-info">
+                {{ formatEntity(log.entityName) }}
+              </span>
+              <small class="text-muted" *ngIf="log.recordId !== null">
+                #{{ log.recordId }}
+              </small>
+            </td>
+
+            <!-- Chi tiết thay đổi -->
+            <td class="code-cell">
+              <!-- UPDATE -->
+              <div *ngIf="log.action === 'UPDATE'">
+                <!-- Ngữ cảnh -->
+                <div class="change-context text-muted">
+                  Đã cập nhật
+                  {{ formatEntity(log.entityName) }}
+                  <span *ngIf="log.recordId">#{{ log.recordId }}</span>
+                </div>
+
+                <ng-container
+                  *ngIf="
+                    getChangedFields(log.oldValue, log.newValue).length > 0;
+                    else noChange
+                  "
+                >
+                  <ul class="change-list">
+                    <li
+                      *ngFor="
+                        let change of getChangedFields(
+                          log.oldValue,
+                          log.newValue
+                        )
+                      "
+                    >
+                      <strong>{{ mapFieldName(change.field) }}:</strong>
+                      <span class="text-muted">
+                        {{ formatSimpleValue(change.oldVal) }}
+                      </span>
+                      →
+                      <span class="text-success">
+                        {{ formatSimpleValue(change.newVal) }}
+                      </span>
+                    </li>
+                  </ul>
+                </ng-container>
+
+                <ng-template #noChange>
+                  <small class="text-muted">
+                    Không có thay đổi dữ liệu
+                  </small>
+                </ng-template>
+              </div>
+
+              <!-- CREATE -->
+              <div *ngIf="log.action === 'CREATE'">
+                <small class="text-success">
+                  Đã tạo mới
+                  {{ formatEntity(log.entityName) }}
+                  <span *ngIf="log.recordId">#{{ log.recordId }}</span>
+                </small>
+              </div>
+
+              <!-- DELETE -->
+              <div *ngIf="log.action === 'DELETE'">
+                <small class="text-danger">
+                  Đã xóa
+                  {{ formatEntity(log.entityName) }}
+                  <span *ngIf="log.recordId">#{{ log.recordId }}</span>
+                </small>
+              </div>
+
+              <!-- RESTORE -->
+              <div *ngIf="log.action === 'RESTORE'">
+                <small class="text-warning">
+                  Đã khôi phục
+                  {{ formatEntity(log.entityName) }}
+                  <span *ngIf="log.recordId">#{{ log.recordId }}</span>
+                </small>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Không có log -->
+          <tr *ngIf="logs.length === 0 && !loading">
+            <td colspan="5" class="text-center py-4 text-muted">
+              Chưa có nhật ký hoạt động nào.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center py-3">
+      <span class="text-muted">Đang tải dữ liệu...</span>
+    </div>
+  </div>
+</div>

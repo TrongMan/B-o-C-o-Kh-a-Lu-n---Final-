@@ -1,0 +1,126 @@
+<section class="home-page">
+  <!-- TOP BAR -->
+  <div class="home-topbar">
+    <div class="home-breadcrumb">
+      <span>Dashboard</span>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-current">Tổng quan</span>
+    </div>
+
+    <div class="home-topbar-right">
+      <div class="home-search">
+        <i class="ri-search-line" (click)="onSearch()"></i>
+        <input
+          type="text"
+         [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearch()"
+          placeholder="Tìm kiếm sản phẩm, lô hàng, QR..."
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <section class="home-actions">
+    <div class="home-actions-buttons">
+      <a routerLink="/dashboard/products" class="action-btn primary">
+        <i class="ri-add-line"></i>
+        <span>Sản phẩm mới</span>
+      </a>
+
+      <a routerLink="/dashboard/batches" class="action-btn">
+        <i class="ri-add-line"></i>
+        <span>Lô hàng mới</span>
+      </a>
+
+      <a routerLink="/dashboard/qrcodes" class="action-btn">
+        <i class="ri-qr-code-line"></i>
+        <span>Tạo mã QR</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CHART -->
+  <section class="home-chart">
+    <article class="home-chart-card">
+      <div class="home-chart-header">
+        <div>
+          <h3>Thống kê tổng quan hệ thống</h3>
+          <p>Tracking realtime dữ liệu hệ thống.</p>
+        </div>
+
+        <span class="home-chart-badge" *ngIf="loading">
+          Đang tải...
+        </span>
+      </div>
+
+      <div class="home-chart-body">
+        <canvas #overviewChart></canvas>
+      </div>
+    </article>
+  </section>
+
+  <!-- METRICS + ACTIVITIES -->
+  <section class="home-bottom" *ngIf="summary">
+    <!-- METRICS -->
+    <div class="home-metrics">
+      <div class="metric-card">
+        <span class="metric-label">Tổng sản phẩm</span>
+        <span class="metric-value">{{ summary.totalProducts }}</span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Tổng lô hàng</span>
+        <span class="metric-value">{{ summary.totalBatches }}</span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Tổng QR Codes</span>
+        <span class="metric-value">{{ summary.totalQRCodes }}</span>
+      </div>
+
+      <div class="metric-card highlight">
+        <span class="metric-label">Lượt truy xuất hôm nay</span>
+        <span class="metric-value">{{ summary.todayScans }}</span>
+      </div>
+    </div>
+
+    <!-- RECENT SCANS -->
+    <div class="home-activities">
+      <div class="activities-header">
+        <h3>Hoạt động gần đây</h3>
+        <span class="activities-sub">Các lượt truy xuất QR mới nhất</span>
+      </div>
+
+      <ul
+        class="activities-list"
+        *ngIf="recentScanViews.length; else noActivities"
+      >
+        <li
+          class="activity-item"
+          *ngFor="let a of recentScanViews"
+        >
+          <div class="activity-main">
+            <span class="activity-title">
+              {{ a.productName }}
+            </span>
+
+            <span class="activity-subtitle">
+              {{ a.location }} · {{ a.device }}
+            </span>
+          </div>
+
+          <span class="activity-badge">
+            {{ a.createdAt | date:'HH:mm' }}
+            <span class="dot">·</span>
+            {{ a.createdAt | date:'dd/MM' }}
+          </span>
+        </li>
+      </ul>
+
+      <ng-template #noActivities>
+        <p class="home-card-empty">Chưa có lượt truy xuất nào.</p>
+      </ng-template>
+    </div>
+  </section>
+</section>
